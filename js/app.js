@@ -371,7 +371,7 @@ function rep(){
 
 /* ───────── configuración ───────── */
 function cfg(){
-  var t=[['--bg','#0F0C0A'],['--surface','#1C1613'],['--surface-2','#241C18'],['--ink','#F2EBE1'],['--ink-soft','#A89880'],['--line','#322821'],['--line-ui','#6B5B4A'],['--accent','#A8532F'],['--accent-2','#C2663A']];
+  var t=[['--bg','#0F0C0A'],['--surface','#1C1613'],['--surface-2','#241C18'],['--ink','#F2EBE1'],['--ink-soft','#A89880'],['--line','#322821'],['--line-ui','#756350'],['--accent','#A8532F'],['--accent-2','#C2663A']];
   $('#tok').innerHTML=t.map(function(x){return '<div><div class="sw" style="background:'+x[1]+'"></div><div class="m">'+x[0]+'<br>'+x[1]+'</div></div>';}).join('');
   var sw=[['Aviso de etapa por WhatsApp',1],['Facturación electrónica (SRI)',1],['Aprobación de cotización en línea',1],['Lectura OBD anexada a la orden',0],['Modelo 3D del vehículo en glTF',0],['Control de garantías por lote',1]];
   $('#sws').innerHTML=sw.map(function(s){
@@ -404,7 +404,7 @@ syms();dash();kanban();fillItems();hots();finds();quote();rep();cfg();
   ];
 
   document.getElementById('scFloor').innerHTML=
-    '<path d="M60 648h1080" stroke="#6B5B4A" stroke-width="1.4" opacity=".7"/>'
+    '<path d="M60 648h1080" stroke="#756350" stroke-width="1.4" opacity=".7"/>'
    +'<g stroke="#4A3B31" opacity=".5"><path d="M120 688h260M420 688h200M660 688h300M1000 688h120"/></g>'
    +'<g stroke="#3E322A" opacity=".55"><path d="M150 648V520h90v128M980 648V540h110v108"/></g>';
 
@@ -435,7 +435,7 @@ syms();dash();kanban();fillItems();hots();finds();quote();rep();cfg();
 
   document.getElementById('scParts').innerHTML=PARTS.map(function(pt,i){
     return '<g class="pt" data-i="'+i+'" opacity="0">'
-      +'<path class="ln" d="M600 480L600 480" stroke="#6B5B4A" stroke-width="1" opacity=".7"/>'
+      +'<path class="ln" d="M600 480L600 480" stroke="#756350" stroke-width="1" opacity=".7"/>'
       +'<g class="bd"><circle cx="0" cy="0" r="26" fill="#1C1613" stroke="#C2663A" stroke-width="1.3"/>'
       +'<circle cx="0" cy="0" r="11" fill="none" stroke="#A8532F" stroke-width="1"/>'
       +'<text x="0" y="46" text-anchor="middle" style="font:400 12px Inter,sans-serif;fill:#F2EBE1">'+pt.n+'</text>'

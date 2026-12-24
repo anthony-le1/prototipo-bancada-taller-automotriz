@@ -56,7 +56,7 @@ El GIF va a 5 cuadros por segundo para que pese poco; en el prototipo el movimie
 | `tinta` | `#F2EBE1` | Texto y botón principal |
 | `tinta-suave` | `#A89880` | Texto secundario |
 | `línea` | `#322821` | Separadores |
-| `borde-control` | `#6B5B4A` | Bordes de campos y botones |
+| `borde-control` | `#756350` | Bordes de campos y botones |
 | `acento` | `#A8532F` | Cobre: barra de portada y foco |
 | `acento-2` | `#C2663A` | Cobre encendido: cifras y detalles |
 | `destacado` | `#F0A070` | Palabra resaltada del título |
@@ -72,7 +72,7 @@ Contraste calculado con la fórmula de WCAG 2.2:
 | Acento | `#A8532F` sobre `#0F0C0A` | 3,6:1 | Texto grande y detalles, no párrafos |
 | Acento 2 | `#C2663A` sobre `#0F0C0A` | 4,8:1 | Cumple para texto |
 | Texto sobre la barra de portada | `#FFF7F0` sobre `#A8532F` | 5,0:1 | Cumple para texto |
-| Borde de control | `#6B5B4A` sobre `#0F0C0A` | 2,9:1 | **No alcanza por poco; ver «Por ajustar»** |
+| Borde de control | `#756350` sobre `#0F0C0A` | 3,3:1 | Cumple para controles |
 
 ### Tipografía
 
@@ -198,7 +198,7 @@ Estos son los valores del prototipo con los nombres que usa shadcn/ui. Van en `s
   --accent: #1C1613;
   --accent-foreground: #F2EBE1;
   --border: #322821;
-  --input: #6B5B4A;
+  --input: #756350;
   --ring: #A8532F;
   --radius: 2px;
 
@@ -228,9 +228,6 @@ Estos son los valores del prototipo con los nombres que usa shadcn/ui. Van en `s
 - Orden de las secciones y cantidad de módulos visibles, según lo que contrate el cliente.
 - Las tablas en celular: pueden pasar a tarjetas si las pruebas con usuarios lo piden.
 
-**Por ajustar**
-- El borde de control `#6B5B4A` queda apenas por debajo de 3:1. Con `#756350` cumple y casi no se nota la diferencia.
-
 ### Registro de cambios de diseño
 
 Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
@@ -238,6 +235,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | Fecha | Cambio | Motivo |
 |---|---|---|
 | 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
+| 2026-12-24 | El borde de los campos pasa de `#6B5B4A` a `#756350` | Alcanzar el contraste mínimo de 3:1 en controles |
 
 ## Arquitectura
 
