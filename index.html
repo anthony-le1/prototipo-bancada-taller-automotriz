@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bancada — Sistema para talleres y mecánicas</title>
+<meta name="claude:search" content="Prototipo de sitio y panel para un taller automotriz: diagnóstico en línea, órdenes, inspección y agente de WhatsApp de demostración. Abre con un video corto de chispas y arranque del motor, y en la portada la llave gira sobre el motor.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;700;800&display=swap">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="bri" id="bri" hidden><video id="briV" muted playsinline preload="auto" aria-hidden="true"></video><p><span><i>Repara.</i></span><span><i><b>Arranca.</b></i></span></p><button type="button" id="briX">Saltar</button></div>
+<script src="js/entrada.js"></script><div class="bgfx" aria-hidden="true">
+  <div class="sky day"></div>
+  <div class="sky dusk" id="skyDusk"></div>
+  <div class="far" id="bgFar"><svg viewBox="0 0 1600 340" fill="none" stroke="#4A3B31" stroke-width="1" opacity=".8">
+    <path d="M0 340V180h260v-40h180v40h220V120h200v220"/>
+    <path d="M900 340V160h200v-50h150v50h350v180"/>
+    <g opacity=".5"><path d="M60 220h160M60 260h120M980 200h160M980 240h110"/></g>
+  </svg></div>
+  <div class="near" id="bgNear"><svg viewBox="0 0 1600 200" fill="none" stroke="#6B5B4A" stroke-width="1.2" opacity=".5">
+    <path d="M0 200V120h120v80M300 200V96h150v104M620 200V130h180v70M900 200V86h130v114M1200 200V126h200v74"/>
+    <path d="M0 200h1600"/>
+  </svg></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16"/><rect x="10" y="4" width="5" height="10"/><rect x="17" y="4" width="4" height="13"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 14l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M6 8l1-3h10l1 3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Bancada</a>
+    <nav class="navl" id="navl" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#recorrido">El recorrido</a>
+    </nav>
+    <div class="vswitch" role="tablist" aria-label="Cambiar de vista">
+      <button role="tab" id="t-site" aria-selected="true" aria-controls="v-site">Sitio</button>
+      <button role="tab" id="t-app" aria-selected="false" aria-controls="v-app">Panel</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ SITIO ══════════════════════ -->
+<main id="v-site" class="view active" role="tabpanel" aria-labelledby="t-site">
+
+  <section class="hero cov cov-b go" style="--tint:14,12,11;--bar:#A8532F;--bar-ink:#FFF7F0;--bar-ln:0,0,0;--hl:#F0A070">
+    <div class="hero-media">
+      <img class="hero-img" src="img/hero.webp" alt="Mecánico ajustando el motor con llave">
+    </div>
+    <div class="hero-overlay" aria-hidden="true" style="background:linear-gradient(180deg,rgba(14,12,11,.8) 0%,rgba(14,12,11,0) 24%),linear-gradient(95deg,rgba(14,12,11,.74) 0%,rgba(14,12,11,.42) 42%,rgba(14,12,11,0) 72%),linear-gradient(0deg,rgba(14,12,11,.7) 0%,rgba(14,12,11,0) 40%)"></div>
+    <div class="wrap cv">
+      <div class="cv-copy"><h1 class="cv-h"><span class="ln"><i style="--i:0">Tu auto,</i></span><span class="ln"><i style="--i:1">a <b>tiempo.</b></i></span></h1><p class="cv-p">Cada orden con su hora y su responsable.</p></div>
+      <div class="cv-bar" role="group" aria-label="Datos del taller"><div class="st"><small>Diagnóstico</small><b>desde $25</b></div><div class="st"><small>Inspección</small><b>12 puntos</b></div><div class="st"><small>Entrega</small><b>en 48 h</b></div><a class="go" href="#diagnostico"><span>Diagnosticar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+
+
+
+
+  <hr class="rule">
+
+  <section class="band" id="servicios">
+    <div class="wrap">
+      <div class="g12" style="margin-bottom:56px">
+        <div class="c6"><p class="eyebrow rv">Servicios</p><h2 class="rv" style="margin-top:20px">Seis flujos, un mismo expediente</h2></div>
+        <div class="c5 off1 rv" style="align-self:end"><p class="small soft">Cada servicio define sus repuestos, su tiempo estándar de mano de obra y sus puntos de control.</p></div>
+      </div>
+      <div class="cards">
+        <article class="card rv">
+          <div class="frame"><img src="img/c1.webp" alt="Motor desmontado en la bahía del taller" loading="lazy"></div>
+          <span class="idx">01</span><h3>Mantenimiento preventivo</h3>
+          <p>Planes por kilometraje con aviso automático al cliente.</p>
+        </article>
+        <article class="card rv">
+          <div class="frame"><img src="img/c2.webp" alt="Mecánico revisando el motor en el taller" loading="lazy"></div>
+          <span class="idx">02</span><h3>Diagnóstico electrónico</h3>
+          <p>Códigos OBD anexados a la orden, con lectura antes y después.</p>
+        </article>
+        <article class="card rv">
+          <div class="frame"><img src="img/c3.webp" alt="Diagnóstico electrónico sobre el motor" loading="lazy"></div>
+          <span class="idx">03</span><h3>Frenos y suspensión</h3>
+          <p>Medición de discos y pastillas registrada en milímetros.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+
+  <!-- ══ El recorrido: el vehículo entra, se inspecciona, se despieza y sale ══ -->
+  <section class="acts" id="recorrido" aria-label="Recorrido de la orden de trabajo">
+    <div class="acts-sticky">
+      <div class="actprog"><i id="actProg"></i></div>
+      <div class="scene" id="scene" role="img" aria-label="Vehículo que entra al taller, se inspecciona, se despieza y se entrega al avanzar la página">
+        <svg viewBox="0 0 1200 800" fill="none">
+          <g id="scFloor"></g>
+          <g id="scCar"></g>
+          <g id="scHots"></g>
+          <g id="scParts"></g>
+        </svg>
+      </div>
+      <div class="hud">
+        <div class="wrap">
+          <div class="day"><small>Horas de mano de obra</small><span id="scH">0,0</span></div>
+          <div class="fases" id="scFases"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acts-track">
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Primer acto</span><h3>Recepción</h3>
+      <p>El vehículo entra a la bahía y se abre la orden: placa, kilometraje, nivel de combustible y el nombre de quien lo recibió.</p>
+      <div class="mt"><span class="tag ring">OT-2291</span><span class="tag">Bahía 2</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Segundo acto</span><h3>Inspección</h3>
+      <p>Doce zonas revisadas y firmadas por el cliente antes de tocar nada.</p>
+      <div class="mt"><span class="tag on">12 zonas</span><span class="tag">Acta firmada</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Tercer acto</span><h3>Diagnóstico</h3>
+      <p>Lo que hay que cambiar sale a la vista: cada repuesto con su código, su lote y su precio.</p>
+      <div class="mt"><span class="tag on">5 repuestos</span><span class="tag hot">$412 aprobados</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Cuarto acto</span><h3>Reparación y control</h3>
+      <p>Las piezas vuelven a su sitio con los torques aplicados anotados.</p>
+      <div class="mt"><span class="tag on">8,0 h</span><span class="tag">Control aprobado</span></div>
+    </div></div></article>
+
+    <article class="act"><div class="wrap"><div class="copy">
+      <span class="n">Quinto acto</span><h3>Entrega</h3>
+      <p>Sale facturado, con garantía ligada al lote del repuesto y el historial completo guardado bajo la placa.</p>
+      <div class="mt"><span class="tag on">Facturado</span><span class="tag">Garantía 6 meses</span></div>
+    </div></div></article>
+    </div>
+  </section>
+
+  <section class="band" id="diagnostico" style="background:var(--surface);border-top:1px solid var(--line)">
+    <div class="wrap g12">
+      <div class="c5 stack-l">
+        <p class="eyebrow rv">Diagnóstico en línea</p>
+        <h2 class="rv">Marque los síntomas y vea el rango antes de venir</h2>
+        <p class="lead rv">No reemplaza la revisión en bahía, pero evita la llamada de «¿cuánto me costaría más o menos?». El rango sale del mismo tarifario que usa el taller.</p>
+        <p class="xs soft rv">Valores de referencia sobre datos ficticios de demostración.</p>
+      </div>
+      <div class="c6 off1 rv">
+        <div class="diag">
+          <header>
+            <span class="xs soft" style="letter-spacing:.16em;text-transform:uppercase">Síntomas</span>
+            <span class="tag on" style="margin-left:auto" id="symCount">0 marcados</span>
+          </header>
+          <div class="b">
+            <div id="syms"></div>
+            <div class="out" id="out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <span class="logo">Bancada</span>
+          <p class="small soft" style="margin-top:16px;max-width:34ch">Prototipo interactivo de sistema para talleres automotrices. Marca, clientes y cifras ficticias, creados para demostración comercial. Videos de referencia: Pexels.</p>
+        </div>
+        <div><h4>Producto</h4><ul>
+          <li><a class="quiet" href="#servicios">Servicios</a></li>
+          <li><a class="quiet" href="#inspeccion">Inspección</a></li>
+          <li><a class="quiet" href="#diagnostico">Diagnóstico</a></li></ul></div>
+        <div><h4>Operación</h4><ul>
+          <li><a class="quiet" href="#" data-go="dash">Panel del taller</a></li>
+          <li><a class="quiet" href="#" data-go="ot">Órdenes</a></li>
+          <li><a class="quiet" href="#" data-go="insp">Inspección</a></li></ul></div>
+        <div><h4>Contacto</h4><ul><li>Quito, Ecuador</li><li>hola@bancada.demo</li><li>+593 00 000 0000</li></ul></div>
+      </div>
+      <div class="colofon">
+        <span>Prototipo · diciembre 2026</span>
+        <span>Paleta: variante oscura</span>
+        <span>Playfair Display · Inter</span>
+        <span style="margin-left:auto">Sin datos reales de clientes</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ══════════════════════ PANEL ══════════════════════ -->
+<div id="v-app" class="view" role="tabpanel" aria-labelledby="t-app">
+<div class="app">
+  <aside class="side" aria-label="Módulos">
+    <div class="grp">Operación</div>
+    <button class="mi" data-m="dash" aria-current="page"><svg><use href="#i-grid"/></svg> Resumen</button>
+    <button class="mi" data-m="ot"><svg><use href="#i-flow"/></svg> Órdenes <span class="c" id="cOt">0</span></button>
+    <button class="mi" data-m="insp"><svg><use href="#i-car"/></svg> Inspección</button>
+    <div class="grp">Comercial</div>
+    <button class="mi" data-m="cot"><svg><use href="#i-doc"/></svg> Cotizador</button>
+    <div class="grp">Recursos</div>
+    <button class="mi" data-m="rep"><svg><use href="#i-box"/></svg> Repuestos <span class="c" id="cRep">0</span></button>
+    <button class="mi" data-m="cfg"><svg><use href="#i-gear"/></svg> Configuración</button>
+  </aside>
+
+  <section class="main">
+
+    <!-- Resumen -->
+    <div class="mod active" id="m-dash">
+      <div class="ph">
+        <div><h2>Resumen del taller</h2><div class="sub">Jueves 3 de diciembre · 4 bahías · turno de 08:00 a 18:00</div></div>
+        <div class="acts">
+          <button class="btn btn-2 btn-s" data-goto="ot">Ver órdenes</button>
+          <button class="btn btn-1 btn-s" id="bNewOt">Nueva orden</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Órdenes abiertas</div><div class="v" id="kOt">—</div><div class="d">2 esperan autorización del cliente</div></div>
+        <div class="kpi"><div class="l">Ocupación de bahías</div><div class="v" id="kBay">—</div><div class="d">meta 85%</div><div class="meter"><i id="kBayBar" style="width:0"></i></div></div>
+        <div class="kpi"><div class="l">Facturado del mes</div><div class="v">$42.180</div><div class="d">+8,1% frente a noviembre</div></div>
+        <div class="kpi"><div class="l">Ticket promedio</div><div class="v">$214</div><div class="d">mano de obra 46% · repuestos 54%</div></div>
+      </div>
+
+      <div class="cols2" style="margin-top:var(--gut)">
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Bahías ahora</h3><div class="acts"><span class="tag on">En vivo</span></div></header>
+          <table><thead><tr><th>Bahía</th><th>Vehículo</th><th>Orden</th><th>Etapa</th><th>Técnico</th></tr></thead>
+          <tbody id="tbBay"></tbody></table>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Requiere atención</h3></header>
+          <div class="pad">
+            <div class="dl"><dt>Autorización</dt><dd>OT-2291 con trabajo adicional por $148 sin aprobar.</dd></div>
+            <div class="dl"><dt>Repuestos</dt><dd>Pastillas delanteras bajo el mínimo: 4 juegos.</dd></div>
+            <div class="dl"><dt>Entrega</dt><dd>OT-2284 lista desde ayer y el cliente no responde.</dd></div>
+            <div class="dl" style="border-bottom:0"><dt>Garantía</dt><dd>Reclamo abierto por amortiguador lote LT-5512.</dd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Órdenes -->
+    <div class="mod" id="m-ot">
+      <div class="ph">
+        <div><h2>Órdenes de trabajo</h2><div class="sub">Clic en una orden para abrir el expediente y avanzarla de etapa</div></div>
+        <div class="acts">
+          <input class="srch" id="qOt" placeholder="Buscar por placa u orden" aria-label="Buscar orden">
+          <button class="btn btn-1 btn-s" id="bNewOt2">Nueva orden</button>
+        </div>
+      </div>
+      <div class="kb" id="kb"></div>
+      <div class="row wr" style="margin-top:20px;gap:1.75rem">
+        <span class="tag on">Prioridad alta</span>
+        <span class="tag ring">Normal</span>
+        <span class="small soft" style="margin-left:auto">Arrastre horizontal para ver todas las etapas</span>
+      </div>
+    </div>
+
+    <!-- Inspección -->
+    <div class="mod" id="m-insp">
+      <div class="ph">
+        <div><h2>Acta de inspección</h2><div class="sub">Clic sobre una zona para alternar conforme, observación y falla</div></div>
+        <div class="acts">
+          <select class="sel" id="selVeh" aria-label="Vehículo"></select>
+          <button class="btn btn-2 btn-s" id="bClearInsp">Reiniciar</button>
+          <button class="btn btn-1 btn-s" id="bSignInsp">Firmar acta</button>
+        </div>
+      </div>
+      <div class="insp">
+        <div class="box">
+          <header><h3 id="vehName" style="font-size:1.125rem">—</h3>
+            <div class="acts"><button class="tag ring" id="b3d">Vista 3D · reservada</button></div></header>
+          <div class="veh">
+            <!-- Vista superior esquemática del vehículo. Zonas interactivas = puntos de inspección -->
+            <svg viewBox="0 0 320 520" fill="none" aria-hidden="false" role="group" aria-label="Zonas de inspección del vehículo">
+              <g stroke="#3E322A" stroke-width="1">
+                <path d="M78 54c0-18 28-30 82-30s82 12 82 30l12 86v242c0 40-30 62-94 62s-94-22-94-62V140z"/>
+                <path d="M94 120h132l10 44H84z"/>
+                <path d="M84 186h152v120H84z" opacity=".7"/>
+                <path d="M92 330h136l8 54H84z" opacity=".7"/>
+                <path d="M160 24v30M160 384v60" opacity=".4"/>
+                <rect x="40" y="150" width="24" height="56" rx="2"/>
+                <rect x="256" y="150" width="24" height="56" rx="2"/>
+                <rect x="40" y="310" width="24" height="56" rx="2"/>
+                <rect x="256" y="310" width="24" height="56" rx="2"/>
+              </g>
+              <g id="hots"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="box">
+            <header><h3 style="font-size:1rem">Resumen del acta</h3></header>
+            <div class="pad">
+              <div class="sum"><span class="soft">Conformes</span><span class="mono" id="nOk">0</span></div>
+              <div class="sum"><span class="soft">Observaciones</span><span class="mono" id="nObs">0</span></div>
+              <div class="sum"><span class="soft">Fallas</span><span class="mono" id="nFal">0</span></div>
+              <div class="sum"><span class="soft">Sin revisar</span><span class="mono" id="nNa">12</span></div>
+              <p class="xs soft" style="margin-top:16px">Cada observación y cada falla se convierte en un ítem cotizable de la orden.</p>
+            </div>
+          </div>
+          <div class="box find" style="margin-top:var(--gut)">
+            <header><h3 style="font-size:1rem">Hallazgos</h3></header>
+            <div class="pad"><ul id="finds"></ul>
+              <button class="btn btn-1 btn-s" style="width:100%;margin-top:18px" id="bToQuote">Pasar hallazgos al cotizador</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cotizador -->
+    <div class="mod" id="m-cot">
+      <div class="ph">
+        <div><h2>Cotizador</h2><div class="sub">Mano de obra por horas más repuestos, con IVA 15%</div></div>
+        <div class="acts"><button class="btn btn-2 btn-s" data-goto="insp">Ir a inspección</button></div>
+      </div>
+      <div class="quote">
+        <div class="box">
+          <header><h3 style="font-size:1rem">Ítems de la cotización</h3><div class="acts"><span class="xs soft" id="qCount">0 ítems</span></div></header>
+          <div class="pad">
+            <div class="addrow">
+              <div class="fld"><label for="qItem">Concepto</label>
+                <select class="sel" id="qItem" style="width:100%"></select></div>
+              <div class="fld"><label for="qQty">Cantidad</label>
+                <input id="qQty" class="srch" style="width:100%" type="number" min="1" step="1" value="1"></div>
+              <button class="btn btn-2 btn-s" id="bAdd" style="height:44px">Agregar</button>
+            </div>
+          </div>
+          <table><thead><tr><th>Concepto</th><th>Tipo</th><th>Unitario</th><th>Cant.</th><th>Subtotal</th><th></th></tr></thead>
+          <tbody id="tbQ"></tbody></table>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1rem">Totales</h3></header>
+          <div class="pad">
+            <div class="sum"><span class="soft">Mano de obra</span><span class="mono" id="sLab">$0</span></div>
+            <div class="sum"><span class="soft">Repuestos</span><span class="mono" id="sPar">$0</span></div>
+            <div class="sum"><span class="soft">Subtotal</span><span class="mono" id="sSub">$0</span></div>
+            <div class="sum"><span class="soft">IVA 15%</span><span class="mono" id="sIva">$0</span></div>
+            <div class="sum t"><span class="xs soft" style="text-transform:uppercase;letter-spacing:.14em">Total</span><span class="v" id="sTot">$0</span></div>
+            <button class="btn btn-1 btn-s" style="width:100%;margin-top:20px" id="bSendQ">Enviar al cliente</button>
+            <p class="xs soft" style="margin-top:14px">El cliente aprueba desde el enlace y la autorización queda registrada en la orden.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repuestos -->
+    <div class="mod" id="m-rep">
+      <div class="ph">
+        <div><h2>Repuestos</h2><div class="sub">Stock descontado al cerrar cada orden, con lote y proveedor</div></div>
+        <div class="acts"><button class="btn btn-1 btn-s" data-note="Orden de compra generada con 2 repuestos críticos">Orden de compra</button></div>
+      </div>
+      <div class="box"><table>
+        <thead><tr><th>Repuesto</th><th>Código</th><th>Lote</th><th>Stock</th><th>Nivel</th><th>Precio</th><th>Estado</th></tr></thead>
+        <tbody id="tbRep"></tbody></table></div>
+    </div>
+
+    <!-- Configuración -->
+    <div class="mod" id="m-cfg">
+      <div class="ph">
+        <div><h2>Configuración</h2><div class="sub">Tokens del sistema, integraciones y hoja de ruta 3D</div></div>
+      </div>
+      <div class="cols2">
+        <div class="box">
+          <header><h3 style="font-size:1rem">Tokens de diseño · variante oscura</h3></header>
+          <div class="pad">
+            <div class="tok" id="tok"></div>
+            <p class="small soft" style="margin-top:20px">Mismo sistema que los otros dos prototipos: retícula de 12 columnas, radios de 2 px, escala tipográfica 1.333 y movimiento de 600 ms. Solo cambia la paleta.</p>
+          </div>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1rem">Integraciones y módulos</h3></header>
+          <div class="pad" id="sws" style="padding-block:4px"></div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:var(--gut)">
+        <header><h3 style="font-size:1rem">Escalamiento a 3D</h3></header>
+        <div class="pad g12">
+          <div class="c4"><h4>Fase 1 · actual</h4><p class="small soft" style="margin-top:8px">Vista superior en SVG con doce zonas interactivas y axonometría en CSS 3D.</p></div>
+          <div class="c4"><h4>Fase 2</h4><p class="small soft" style="margin-top:8px">Modelo del vehículo en glTF dentro de <span class="mono">data-3d-slot</span>, con las mismas zonas como mallas seleccionables.</p></div>
+          <div class="c4"><h4>Fase 3</h4><p class="small soft" style="margin-top:8px">Fotos del cliente proyectadas sobre el modelo y comparación entre ingresos.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT">
+  <header><h3 id="dwT" style="font-size:1.25rem">Detalle</h3><button class="quiet" id="dwX" style="margin-left:auto;font-size:1.125rem" aria-label="Cerrar">✕</button></header>
+  <div class="body" id="dwB"></div>
+  <footer id="dwF"></footer>
+</aside>
+<div class="notes" id="notes" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="js/movimiento.js"></script>
+<script src="js/portada-opciones.js"></script>
+<script src="js/portada-animada.js"></script><script src="js/agente-whatsapp.js"></script></body>
+</html>
