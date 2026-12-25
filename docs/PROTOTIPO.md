@@ -8,9 +8,10 @@ Sitio y panel para un taller: diagnóstico en línea, órdenes de trabajo por et
 
 ## Cómo abrirlo
 
-No necesita instalación ni compilación. Desde la carpeta del proyecto:
+No necesita instalación ni compilación. Los archivos están en `docs/prototipo/`:
 
 ```bash
+cd docs/prototipo
 python -m http.server 8000
 ```
 
