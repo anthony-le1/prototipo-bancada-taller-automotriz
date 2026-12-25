@@ -23,6 +23,8 @@ Sistema web para talleres: **sitio público con diagnóstico orientativo**, **pa
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
 
+**Alcance sin definir.** Puede venderse como página web, como web con agente de WhatsApp o como sistema con panel. Este README describe el alcance completo; los [niveles](docs/CUMPLIMIENTO.md) indican qué cambia.
+
 ## Qué resuelve
 
 El cliente llama para saber cómo va su auto, los trabajos adicionales se aprueban de palabra y los repuestos salen sin registro.
